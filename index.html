@@ -116,13 +116,13 @@ window.RELATIONSHIP = {
   togetherSince: "2025-12-30",
   birthdayOne: "11-16",
   birthdayTwo: "05-13",
-  reunion: "2026-12-29", // Set to null when there is no upcoming reunion.
+  reunion: null, // Shared reunion is loaded from the authenticated database.
   memories: [
     { date: "2025-12-30", title: "Our story begins", zh: "故事的开始", note: "The day we became us." }
   ],
   // Leave blank for local-only mode. Shared mode needs the project's PUBLIC
   // Supabase API URL and PUBLISHABLE key (never a secret or service_role key).
-  shared: { url: "", publishableKey: "" },
+  shared: { url: "https://dodupaivgbhsgbuoqxrx.supabase.co", publishableKey: "sb_publishable_xAQYyKWrQp2AN68sm7aBmw_oQtHKrwz" },
   customAnnual: [
     // { monthDay: "06-01", title: "Our special day", zh: "我们的纪念日", icon: "♡" }
   ]
@@ -511,7 +511,7 @@ window.RELATIONSHIP = {
     try{
       if(!window.supabase){
         await new Promise((resolve,reject)=>{
-          const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.async=true;s.onload=resolve;s.onerror=()=>reject(new Error("Could not load Supabase client."));document.head.append(s);
+          const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0";s.async=true;s.onload=resolve;s.onerror=()=>reject(new Error("Could not load Supabase client."));document.head.append(s);
         });
       }
       client=window.supabase.createClient(cfg.shared.url,cfg.shared.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
