@@ -7,6 +7,8 @@
 @media(max-width:850px){.love-app{padding:0 22px}.site-header{height:76px}.site-header nav{gap:15px}nav span{display:none}.hero-copy{padding:28px 25px;width:72%}.hero-art{width:34%;opacity:.8}.orbit-a{width:170px;height:170px}.orbit-b{width:210px;height:210px}.orbit-c{width:240px;height:240px}.monogram{font-size:60px}.event-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.quick-card{padding:16px 13px}.quick-kicker{font-size:9px;letter-spacing:.2px}}
 @media(max-width:620px){.love-app{padding:0 15px}.site-header{height:auto;min-height:72px;flex-wrap:wrap;padding:13px 0 10px;gap:10px}.today-label{font-size:11px}.site-header nav{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:9px}.site-header nav span{display:inline;font-size:10px}.hero{min-height:262px}.hero-copy{width:100%;padding:23px 19px 20px}.hero-art{opacity:.13;width:65%;right:-12%;pointer-events:none}.hero-names{font-size:35px;letter-spacing:-1.5px}.countdown{gap:10px}.countdown>span{font-size:80px;letter-spacing:-4px}.countdown>div{font-size:17px}.hero-bottom{margin-top:17px;gap:8px;font-size:11px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}.quick-card.featured{grid-column:span 2;min-height:150px}.quick-card{min-height:184px}.quick-value span{font-size:40px}.quick-kicker{font-size:9px}.quick-card h2{font-size:13px}.section{margin-top:33px}.section-heading{align-items:flex-start}.section-heading h2{font-size:25px}.section-heading h2 span{display:block;margin:5px 0 0}.sort-label{display:none}.event-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.event-card{padding:12px;min-height:132px}.event-days{font-size:11px}.calendar-panel{grid-template-columns:1fr}.month-view{padding:15px 12px}.day{height:39px}.month-grid{gap:3px}.calendar-detail{border-left:0;border-top:1px solid var(--line);padding:20px;min-height:160px}.memory-layout{grid-template-columns:1fr}.love-note{min-height:155px}footer{flex-direction:column;gap:5px}main{padding-top:17px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+[hidden]{display:none!important}.edit-reunion{align-self:flex-start;color:var(--rose-dark);background:transparent;border:0;padding:6px 0 0;font-size:11px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.settings-panel{padding:22px;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper)}.settings-status{display:flex;flex-wrap:wrap;align-items:center;gap:9px;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}.settings-form{display:flex;flex-direction:column;gap:9px;padding:18px 0;border-bottom:1px solid var(--line);max-width:680px}.settings-form h3{font-size:16px;margin:0 0 4px;font-weight:600}.settings-form label{font-size:12px;color:var(--muted);font-weight:600}.settings-form input,.settings-form select,.settings-form textarea{font:inherit;color:var(--ink);background:#fffdfb;border:1px solid #e2cfd4;border-radius:9px;padding:9px 12px;width:100%;min-width:0}.settings-form textarea{resize:vertical}.settings-form :focus-visible{outline:2px solid #a34062;outline-offset:2px}.form-row{display:flex;align-items:end;gap:9px}.form-row input{flex:1}.form-two>div{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}.primary-btn{background:var(--rose-dark);color:#fff;border:1px solid var(--rose-dark);border-radius:9px;padding:10px 14px;font-size:13px;font-weight:600;align-self:flex-start;white-space:nowrap}.primary-btn:hover{background:#9b3b59}.primary-btn:disabled,.text-btn:disabled{opacity:.5;cursor:not-allowed}.settings-feedback{font-size:13px;color:var(--rose-dark);min-height:20px;padding-top:12px}.saved-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.saved-entry small{display:block;color:var(--muted);font-size:11px}.saved-entry:last-child{border-bottom:none}.saved-entry button{flex:none}.entry-title{overflow-wrap:anywhere}.settings-panel .form-row>button{align-self:stretch}@media(max-width:620px){.settings-panel{padding:14px}.form-row{flex-wrap:wrap}.form-row input{min-width:125px}.form-two>div{min-width:130px}.settings-form h3{font-size:14px}}
 </style></head><body><div class="love-app" id="love-app">
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Return to top"><span class="brand-mark" aria-hidden="true">♡</span><span><strong id="brand-names">William &amp; Jessica</strong><small>我们的故事</small></span></a>
@@ -43,7 +45,7 @@
         <h2 id="reunion-title">See you soon</h2>
         <div class="quick-value"><span id="reunion-days">—</span><small id="reunion-unit">days · 天</small></div>
         <p id="reunion-date"></p>
-        <div class="quick-foot">Distance is only temporary. <span>想念你。</span></div>
+        <div class="quick-foot">Distance is only temporary. <span>想念你。</span></div><button class="edit-reunion" id="edit-reunion" type="button">Edit reunion · 编辑见面日期</button>
       </article>
       <article class="quick-card">
         <div class="quick-top"><span class="symbol">✦</span><span class="quick-kicker">MILESTONE · 里程碑</span></div>
@@ -52,6 +54,35 @@
         <p id="milestone-date"></p>
         <div class="quick-foot" id="milestone-note"></div>
       </article>
+    </section>
+    <section id="settings" class="section settings-section" hidden>
+      <div class="section-heading"><div><h2>Our plans <span>我们的计划</span></h2><p id="sync-description">Manage the dates and memories that matter to you.</p></div><button id="close-settings" type="button" class="text-btn">Close · 关闭</button></div>
+      <div class="settings-panel">
+        <div class="settings-status"><span id="sync-indicator">Checking settings…</span><button id="refresh-shared" type="button" class="text-btn" hidden>Refresh · 刷新</button><button id="signout" type="button" class="text-btn" hidden>Sign out · 退出</button></div>
+        <form id="login-form" class="settings-form" hidden>
+          <h3>Sign in to our shared dashboard · 登录</h3>
+          <label for="login-email">Email · 邮箱</label><input id="login-email" type="email" autocomplete="username" required>
+          <label for="login-password">Password · 密码</label><input id="login-password" type="password" autocomplete="current-password" required>
+          <button class="primary-btn" type="submit">Sign in · 登录</button>
+        </form>
+        <div id="edit-area" hidden>
+          <form id="reunion-form" class="settings-form">
+            <h3>Next reunion · 下次见面</h3>
+            <label for="reunion-input">Date · 日期</label>
+            <div class="form-row"><input id="reunion-input" type="date" required><button class="primary-btn" type="submit">Save · 保存</button><button class="text-btn" id="clear-reunion" type="button">Clear · 清除</button></div>
+          </form>
+          <form id="entry-form" class="settings-form">
+            <h3>Add a plan or memory · 添加计划或回忆</h3>
+            <div class="form-row form-two"><div><label for="entry-kind">Type · 类型</label><select id="entry-kind"><option value="plan">Upcoming plan · 计划</option><option value="memory">Memory · 回忆</option></select></div><div><label for="entry-date">Date · 日期</label><input id="entry-date" type="date" required></div></div>
+            <label for="entry-title">Title · 标题</label><input id="entry-title" type="text" maxlength="100" placeholder="Dinner date, trip, first home…" required>
+            <label for="entry-zh">Chinese title · 中文标题（可选）</label><input id="entry-zh" type="text" maxlength="100">
+            <label for="entry-note">Note · 备注（可选）</label><textarea id="entry-note" rows="2" maxlength="500"></textarea>
+            <button class="primary-btn" type="submit">Add · 添加</button>
+          </form>
+          <div class="settings-form"><h3>Your saved plans &amp; memories · 已保存</h3><div id="custom-entry-list"></div></div>
+        </div>
+        <div id="settings-feedback" class="settings-feedback" role="status" aria-live="polite"></div>
+      </div>
     </section>
     <section id="dates" class="section">
       <div class="section-heading"><div><h2>Dates to remember <span>值得记住的日子</span></h2><p>Every little reason to celebrate us.</p></div><div class="sort-label">Soonest first <span>按日期排序</span></div></div>
@@ -89,6 +120,9 @@ window.RELATIONSHIP = {
   memories: [
     { date: "2025-12-30", title: "Our story begins", zh: "故事的开始", note: "The day we became us." }
   ],
+  // Leave blank for local-only mode. Shared mode needs the project's PUBLIC
+  // Supabase API URL and PUBLISHABLE key (never a secret or service_role key).
+  shared: { url: "", publishableKey: "" },
   customAnnual: [
     // { monthDay: "06-01", title: "Our special day", zh: "我们的纪念日", icon: "♡" }
   ]
@@ -97,6 +131,9 @@ window.RELATIONSHIP = {
   "use strict";
   const cfg = window.RELATIONSHIP;
   const DAY = 86400000;
+  const baseMemories = (cfg.memories || []).slice();
+  let savedEntries = [];
+  let sharedLocked = false;
   const $ = id => document.getElementById(id);
   const set = (id, value) => { $(id).textContent = value; };
   const tz = cfg.timezone || "America/Toronto";
@@ -187,6 +224,10 @@ window.RELATIONSHIP = {
       if(d.getUTCFullYear()===y && key(d)!==cfg.togetherSince)
         result.push({...e,date:d,icon:"♡",oneTime:true,memory:true});
     }
+    for(const e of savedEntries.filter(e=>e.kind==="plan")){
+      const d=parse(e.event_date);
+      if(d.getUTCFullYear()===y)result.push({title:e.title,zh:e.zh||"特别的日子",note:e.note||"",icon:"♡",date:d,oneTime:true,id:e.id});
+    }
     const unique=result.sort((a,b)=>a.date-b.date);
     eventCache.set(y,unique);
     return unique;
@@ -195,7 +236,7 @@ window.RELATIONSHIP = {
     const y=t.getUTCFullYear();
     const all=[...yearEvents(y),...yearEvents(y+1)].filter(e=>e.date>=t&&!e.memory);
     const seen=new Set();
-    return all.filter(e=>{if(seen.has(e.title))return false;seen.add(e.title);return true;});
+    return all.filter(e=>{const id=e.id||e.title;if(seen.has(id))return false;seen.add(id);return true;});
   }
   function nextAnnual(t,md) {
     let n=yearDate(t.getUTCFullYear(),md);
@@ -241,6 +282,8 @@ window.RELATIONSHIP = {
     if(reunion&&reunion>=today){
       const n=diff(reunion,today);set("reunion-title",n===0?"Together again!":"See you soon");
       set("reunion-days",n);set("reunion-unit",n===0?"Today · 今天":"days · 天");set("reunion-date",fmt.format(reunion));
+    } else if (sharedLocked) {
+      set("reunion-title","Our next adventure");set("reunion-days","♡");set("reunion-unit","");set("reunion-date","Sign in for our shared date · 登录查看");
     } else {
       set("reunion-title","Until our next adventure");set("reunion-days","♡");set("reunion-unit","");set("reunion-date","No upcoming date set · 暂无日期");
     }
@@ -327,6 +370,183 @@ window.RELATIONSHIP = {
   }
   // Exposed only for local QA; app logic uses the same helpers.
   window.relationshipDates={clockDate,yearEvents,nextAnnual,yearsMonthsDays,diff,key,parse};
+  window.relationshipDashboard={
+    setData:({reunion,entries=[],locked=false})=>{
+      cfg.reunion=reunion;
+      savedEntries=entries.slice();
+      cfg.memories=baseMemories.concat(entries.filter(e=>e.kind==="memory").map(e=>({date:e.event_date,title:e.title,zh:e.zh||"",note:e.note||""})));
+      sharedLocked=locked;eventCache.clear();
+      if(document.readyState!=="loading")renderAll();
+    },
+    today:()=>key(clockDate())
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script><script>(() => {
+  "use strict";
+  const cfg=window.RELATIONSHIP, dash=window.relationshipDashboard;
+  const $=id=>document.getElementById(id);
+  const localKey="ourstory.saved.v2";
+  const isDate=s=>typeof s==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s+"T00:00:00Z").toISOString().slice(0,10)===s;
+  const initial={reunion:cfg.reunion||null,entries:[]};
+  const shared=!!(cfg.shared?.url && cfg.shared?.publishableKey);
+  let data={...initial}, client=null, loggedIn=false, authorized=false, busy=false, changed=false, refreshing=false;
+  let lastRefresh=0;
+  function message(t){$("settings-feedback").textContent=t;}
+  function status(t){$("sync-indicator").textContent=t;}
+  function localRead(){
+    try{
+      const v=JSON.parse(localStorage.getItem(localKey)||"null");
+      if(v && (v.reunion===null||isDate(v.reunion)) && Array.isArray(v.entries))return v;
+    }catch(_){}
+    return {...initial,entries:[]};
+  }
+  function localWrite(next){
+    try{localStorage.setItem(localKey,JSON.stringify(next));return true;}
+    catch(_){message("Changes work until you close this tab; storage is unavailable.");return false;}
+  }
+  function renderSaved(){
+    const list=$("custom-entry-list");list.replaceChildren();
+    if(!data.entries.length){const p=document.createElement("p");p.className="detail-empty";p.textContent="No added plans yet · 暂无计划";list.append(p);return;}
+    for(const entry of data.entries.slice().sort((a,b)=>a.event_date.localeCompare(b.event_date))){
+      const row=document.createElement("div");row.className="saved-entry";
+      const title=document.createElement("div");title.className="entry-title";title.textContent=entry.title;
+      const caption=document.createElement("small");caption.textContent=entry.event_date+" · "+(entry.kind==="memory"?"Memory / 回忆":"Plan / 计划");title.append(caption);
+      const b=document.createElement("button");b.type="button";b.className="text-btn";b.textContent="Remove · 删除";b.disabled=busy;
+      b.addEventListener("click",()=>removeEntry(entry.id));row.append(title,b);list.append(row);
+    }
+  }
+  function setData(next,locked=false){
+    data=next;dash.setData({reunion:next.reunion,entries:next.entries,locked});
+    if(!changed)$("reunion-input").value=next.reunion||"";
+    renderSaved();
+  }
+  function setBusy(v){
+    busy=v;
+    for(const e of document.querySelectorAll("#settings button[type=submit],#clear-reunion,#custom-entry-list button,#refresh-shared,#signout"))e.disabled=v;
+  }
+  function updateAccess(){
+    $("login-form").hidden=!shared||loggedIn||!client;
+    $("edit-area").hidden=shared&&!authorized;
+    $("signout").hidden=!shared||!loggedIn;
+    $("refresh-shared").hidden=!shared||!authorized;
+    $("sync-description").textContent=shared?"Private shared dates and memories sync after both of you sign in.":"Local mode: changes are saved only on this browser. Set up Supabase to share them.";
+  }
+  function cleanEntry(row){
+    return {id:String(row.id),event_date:row.event_date,title:String(row.title),zh:String(row.zh||""),note:String(row.note||""),kind:row.kind};
+  }
+  async function refresh(force=false){
+    if(!client || !loggedIn || refreshing || (!force&&(busy||Date.now()-lastRefresh<10000)))return;
+    refreshing=true;
+    try{
+      const [s,e]=await Promise.all([
+        client.from("our_story_settings").select("reunion").eq("id",1).maybeSingle(),
+        client.from("our_story_entries").select("id,event_date,title,zh,note,kind").order("event_date")
+      ]);
+      if(!loggedIn)return;
+      if(s.error||e.error)throw new Error(s.error?.message||e.error?.message);
+      if(!s.data){authorized=false;setData({reunion:null,entries:[]},true);status("Account not authorized · 此账户未获授权");updateAccess();return;}
+      authorized=true;lastRefresh=Date.now();status("Shared · 已同步");
+      setData({reunion:s.data.reunion||null,entries:(e.data||[]).map(cleanEntry)});
+      updateAccess();
+    }catch(err){status("Sync unavailable · 同步暂不可用");message("Could not load shared data. "+err.message);}
+    finally{refreshing=false;}
+  }
+  async function applyReunion(value){
+    if(busy)return;
+    if(value!==null&&!isDate(value)){message("Choose a valid date.");return;}
+    setBusy(true);message("");
+    try{
+      if(shared){
+        if(!authorized)throw new Error("Sign in with an authorized account first.");
+        const {data:row,error}=await client.from("our_story_settings").update({reunion:value}).eq("id",1).select("reunion").single();
+        if(error||!row)throw new Error(error?.message||"Update failed.");
+        data.reunion=row.reunion;changed=false;setData({...data});status("Shared · 已同步");message("Saved for both of you · 已保存");
+      }else{
+        changed=false;const next={...data,reunion:value};setData(next);
+        if(localWrite(next))message("Saved on this device · 已保存到此设备");
+      }
+    }catch(err){message("Date not saved. "+err.message);}finally{setBusy(false);}
+  }
+  async function addEntry(){
+    if(busy)return;
+    const entry={event_date:$("entry-date").value,title:$("entry-title").value.trim(),zh:$("entry-zh").value.trim(),note:$("entry-note").value.trim(),kind:$("entry-kind").value};
+    if(!isDate(entry.event_date)||!entry.title||!["memory","plan"].includes(entry.kind)){message("Choose a date and enter a title.");return;}
+    setBusy(true);message("");
+    try{
+      if(shared){
+        if(!authorized)throw new Error("Sign in with an authorized account first.");
+        const {data:row,error}=await client.from("our_story_entries").insert(entry).select("id,event_date,title,zh,note,kind").single();
+        if(error||!row)throw new Error(error?.message||"Could not add entry.");
+        setData({...data,entries:[...data.entries,cleanEntry(row)]});status("Shared · 已同步");message("Added for both of you · 已添加");
+      }else{
+        entry.id=(crypto.randomUUID?.() || String(Date.now())+"-"+Math.random().toString(16).slice(2));
+        const next={...data,entries:[...data.entries,entry]};setData(next);
+        if(localWrite(next))message("Added on this device · 已添加到此设备");
+      }
+      $("entry-form").reset();$("entry-date").value=dash.today();
+    }catch(err){message("Entry not saved. "+err.message);}finally{setBusy(false);renderSaved();}
+  }
+  async function removeEntry(id){
+    if(busy||!window.confirm("Remove this plan or memory? 删除这项计划或回忆？"))return;
+    setBusy(true);message("");
+    try{
+      if(shared){
+        if(!authorized)throw new Error("Sign in first.");
+        const {data:row,error}=await client.from("our_story_entries").delete().eq("id",id).select("id").single();
+        if(error||!row)throw new Error(error?.message||"Could not remove entry.");
+        setData({...data,entries:data.entries.filter(e=>e.id!==id)});message("Removed · 已删除");
+      }else{
+        const next={...data,entries:data.entries.filter(e=>e.id!==id)};setData(next);
+        if(localWrite(next))message("Removed from this device · 已删除");
+      }
+    }catch(err){message("Not removed. "+err.message);}finally{setBusy(false);renderSaved();}
+  }
+  async function loadShared(){
+    // The public key has no server-side privileges; secret/service-role keys must never be embedded.
+    if(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(cfg.shared.url)||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(cfg.shared.publishableKey)){
+      status("Shared configuration invalid · 配置错误");message("Use the project URL and the sb_publishable_ key, not a secret key.");return;
+    }
+    status("Connecting · 连接中");
+    try{
+      if(!window.supabase){
+        await new Promise((resolve,reject)=>{
+          const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.async=true;s.onload=resolve;s.onerror=()=>reject(new Error("Could not load Supabase client."));document.head.append(s);
+        });
+      }
+      client=window.supabase.createClient(cfg.shared.url,cfg.shared.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+      const {data:sessionData,error}=await client.auth.getSession();if(error)throw error;
+      loggedIn=!!sessionData.session;updateAccess();
+      if(loggedIn)await refresh(true);else status("Sign in to sync · 登录同步");
+      client.auth.onAuthStateChange((_event,session)=>{
+        const was=loggedIn;loggedIn=!!session;
+        if(!loggedIn){authorized=false;changed=false;setData({reunion:null,entries:[]},true);status("Sign in to sync · 登录同步");updateAccess();}
+        else if(!was){updateAccess();setTimeout(()=>refresh(true),0);}
+      });
+    }catch(err){status("Connection failed · 连接失败");message(err.message);updateAccess();}
+  }
+  function init(){
+    $("entry-date").value=dash.today();
+    $("edit-reunion").addEventListener("click",()=>{$("settings").hidden=false;$("settings").scrollIntoView({behavior:"smooth",block:"start"});if(shared&&loggedIn)refresh(true);});
+    $("close-settings").addEventListener("click",()=>{$("settings").hidden=true;$("edit-reunion").focus();});
+    $("reunion-input").addEventListener("input",()=>{changed=true;});
+    $("reunion-form").addEventListener("submit",e=>{e.preventDefault();applyReunion($("reunion-input").value);});
+    $("clear-reunion").addEventListener("click",()=>applyReunion(null));
+    $("entry-form").addEventListener("submit",e=>{e.preventDefault();addEntry();});
+    $("login-form").addEventListener("submit",async e=>{
+      e.preventDefault();if(!client||busy)return;setBusy(true);message("");
+      const email=$("login-email").value.trim(),password=$("login-password").value;
+      try{
+        const {data:result,error}=await client.auth.signInWithPassword({email,password});
+        if(error||!result.session)throw new Error(error?.message||"Sign in failed.");
+        loggedIn=true;$("login-password").value="";updateAccess();await refresh(true);if(authorized)message("Signed in · 已登录");
+      }catch(err){message("Sign-in failed. "+err.message);}finally{setBusy(false);}
+    });
+    $("signout").addEventListener("click",async()=>{if(!client||busy)return;setBusy(true);try{const {error}=await client.auth.signOut();if(error)throw error;loggedIn=false;authorized=false;changed=false;setData({reunion:null,entries:[]},true);status("Sign in to sync · 登录同步");updateAccess();message("");}catch(e){message(e.message);}finally{setBusy(false);}});
+    $("refresh-shared").addEventListener("click",()=>refresh(true));
+    if(shared){setData({reunion:null,entries:[]},true);updateAccess();loadShared();setInterval(()=>{if(!document.hidden)refresh();},20000);window.addEventListener("focus",()=>refresh(true));}
+    else {setData(localRead());status("Local only · 仅此设备");updateAccess();window.addEventListener("storage",e=>{if(e.key===localKey)setData(localRead());});}
+  }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script></body></html>
